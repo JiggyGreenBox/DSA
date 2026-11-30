@@ -121,3 +121,8 @@
 | **Nov 25** | Search in Rotated Sorted Array (LC 33) | 🟢 | 🟢 | Cold reattempt successful; duplicate-handling follow-up also solved |
 | **Nov 25** | Maximum Subarray (LC 53) | 🟢 | 🟢 | Independently derived Kadane's DP and implemented it; follow-up: return subarray indices and sum |
 | **Nov 25** | Find the Duplicate Number (LC 287) | 🟡 | 🔴 | Recognized fast/slow pointer collision, but couldn't derive the cycle-entry connection. Review later |
+| **Nov 26** | Directed Cycle Detection | 🟢 | 🟢 | DFS with `vis` + `pathvis`; also learned iterative cycle detection using Kahn's algorithm (indegree + queue) |
+| **Nov 26** | Combination Sum II (LC 40) | 🟢 | 🟢 | Backtracking with sorting, same-level duplicate skipping, and pruning. Reviewed recursion vs DP and complexity analysis |
+| **Nov 27** | Binary Tree Maximum Path Sum (LC 124) | 🟢 | 🟡 | Correctly derived the two calculations: global path through current node and single-branch return to parent. Needed repair for negative child contributions and all-negative trees. Complexity: O(n) time, O(h) recursion stack. |
+| **Nov 27** | Longest Subarray with Sum K | 🟢 | 🔴 | Correctly derived prefix sum + hashmap and rejected sliding window due to negative numbers. Implementation errors: incorrect modulo expression, conditional insertion, and failure to preserve earliest prefix index. Also reviewed integer overflow and `long long` bounds. Schedule independent cold reattempt. |
+| **Nov 27** | Longest Subarray with At Most Two Distinct Values | 🟢 | 🟢 | Correctly derived variable-size sliding window with frequency hashmap. Shrink while distinct count exceeds two; remove keys when frequency reaches zero. Independent correct implementation. O(n) average time, O(1) auxiliary space. |
