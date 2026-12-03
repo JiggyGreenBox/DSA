@@ -71,6 +71,12 @@ public:
                     int next_remaining =
                         remaining - grid[nr][nc];
 
+                    // int newK = K - grid[nx][ny];
+                    // if(newK >= 0 && !vis[nx][ny][newK]) {
+                    //     vis[nx][ny][newK] = true;
+                    //     q.push({nx, ny, newK});
+                    // }
+
                     if (next_remaining < 0)
                         continue;
 

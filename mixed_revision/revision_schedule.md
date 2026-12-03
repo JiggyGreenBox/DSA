@@ -1,60 +1,50 @@
-# DSA Revision Schedule
+# Current Revision Priorities
+Updated: 2026-12-02
 
-Last updated: 2026-11-30
+## Next Session
+1. Start with Burst Balloons (LC 312, Hard).
+   - Not attempted yet.
+   - Derive the interval DP state and transition.
+   - Focus on why choosing the last balloon in an interval is useful.
+   - Attempt independently before receiving hints.
 
-## 1. Current priorities
+## Pending Follow-ups
 
-| Priority | Topic / Problem | Task | Reason | Status |
-|---|---|---|---|---|
-| High | Binary Tree Maximum Path Sum (LC 124) | Independent cold reattempt | Negative contributions and all-negative trees | Pending |
-| Medium | Sliding Window | Attempt a harder variation | Broaden coverage beyond At Most Two Distinct | Pending |
-| Medium | Linked Lists | Test an uncovered subtopic | Reorder List completed; broader coverage needed | Pending |
-| Medium | Binary Search | Test an uncovered search family | Expand beyond rotated array search | Pending |
-| Medium | DP | Test an uncovered DP family | Generate fresh interview evidence | Pending |
-| Low | Numeric Safety | Continue bounds checklist | Reinforce integer type selection | Ongoing |
+### High priority
+- LC 1293 — Shortest Path in a Grid with Obstacles Elimination
+  - Reimplement the 3D BFS state independently.
+  - Ensure the visited check uses the updated remaining eliminations.
+  - Explain the state-space complexity.
 
-Prefix Sum — Longest Subarray Sum K cold reattempt completed on Nov 30. No immediate repeat scheduled.
+- LC 98 — Validate Binary Search Tree
+  - Rewrite with strict lower/upper bounds.
+  - Handle INT_MIN, INT_MAX and an empty tree correctly.
 
-## 2. Rolling 10-day rotation
+- LC 300 — Longest Increasing Subsequence
+  - Fix the O(n²) implementation's answer update.
+  - Reconstruct an LIS using predecessor indices in the O(n log n) approach.
 
-Target: 48 attempts across 10 days.
+### Existing follow-ups
+- LC 124 — Binary Tree Maximum Path Sum: cold reattempt.
+- LC 76 — Minimum Window Substring: independent implementation, including returning the actual substring.
+- Prefix sum — retain the implementation follow-up from the Longest Subarray Sum K attempts, but do not schedule routine prefix-sum repetition unless needed.
 
-| Day | Core P1 | Core P2 | Core P3 | Additional P4 | Additional P5 | Additional P6 |
-|---|---|---|---|---|---|---|
-| 1 | Linked Lists | Binary Trees | Graphs | DP | Sliding Window | Adaptive |
-| 2 | BST | Arrays | DP | Heaps | Graphs | Adaptive |
-| 3 | Binary Search | Linked Lists | Graphs | Strings | DP | Adaptive |
-| 4 | Sliding Window | Binary Trees | Arrays | Greedy | Graphs | Adaptive |
-| 5 | DP | BST | Graphs | Sorting | Linked Lists | Adaptive |
-| 6 | Heaps | Binary Trees | DP | Tries | Arrays | Adaptive |
-| 7 | Graphs | Sliding Window | Linked Lists | — | — | — |
-| 8 | Arrays | DP | Binary Trees | — | — | — |
-| 9 | BST | Graphs | Binary Search | — | — | — |
-| 10 | Linked Lists | Heaps | DP | — | — | — |
+## Topic Rotation
+Prioritize breadth across:
+1. Linked Lists
+2. Binary Trees / BST
+3. Graphs
+4. Dynamic Programming
+5. Sliding Window / Two Pointers
+6. Heaps / Sorting
+7. Tries / Advanced Strings
+8. Bitwise / XOR
 
-This is a topic allocation, not a fixed problem list. Select actual problems based on coverage gaps and recent evidence. Ensure the Hard slot rotates across different topics.
+Prefix Sum remains temporarily paused.
 
-## 3. Pending repairs
-
-| Problem | Gap | Repair type | Priority | Status |
-|---|---|---|---|---|
-| LC 124 — Binary Tree Maximum Path Sum | Negative contributions and all-negative trees | Cold reattempt | High | Pending |
-
-New repairs are added only when an attempt reveals a meaningful gap.
-
-## 4. Completed repairs
-
-| Date | Problem | What improved |
-|---|---|---|
-| 2026-11-30 | Longest Subarray with Sum K | Successful cold reattempt; prefix lookup, earliest-index preservation and numeric safety |
-| 2026-11-30 | LC 143 — Reorder List | Corrected split boundary and understood odd/even merge invariant |
-
-## 5. Rotation rules
-
-- Every day starts with three core problems.
-- Core problems prioritize breadth and include two Mediums and one Hard.
-- Six-problem days add one Medium, one Hard and one adaptive problem.
-- Do not repeat a topic simply because it was recently attempted.
-- Avoid repeating the same pattern unless testing a specific variation or repairing a demonstrated weakness.
-- If no repair is justified, use the adaptive slot for new breadth.
-- At the end of each 10-day cycle, regenerate the rotation from actual coverage and performance.
+## Scheduling Rules
+- Daily core: 2 Medium breadth problems from different topics + 1 Hard/stretch problem from another topic.
+- On 6-problem days: add 1 Medium, 1 Hard/stretch and 1 adaptive problem.
+- Use adaptive slots for repairs only when evidence justifies them; otherwise prioritize breadth.
+- Reassess coverage and rotation every 10 days.
+- A guided correction does not count as independent mastery. Use cold reattempts before upgrading readiness.
