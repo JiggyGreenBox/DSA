@@ -180,3 +180,12 @@ Edmonds-Karp
 Dinic
 A*
 Minimum Genetic Mutation              LC 433
+
+
+Yellow
+    evaluate_division.cpp
+    detonate maximum bombs
+    cycle in DAG, dfs print
+    eventual safe nodes, dfs version?
+    bipartite with DSU?
+Red

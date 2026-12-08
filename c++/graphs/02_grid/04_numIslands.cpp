@@ -3,6 +3,26 @@
 #include <queue>
 using namespace std;
 
+/*
+
+Number of islands
+
+Core
+Given a grid of size N x M (N is the number of rows and M is the 
+number of columns in the grid) consisting of '0's (Water) and 
+‘1's(Land). Find the number of islands.
+
+An island is surrounded by water and is formed by connecting adjacent 
+lands horizontally or vertically or diagonally i.e., in all 8 
+directions.
+
+grid = [
+         ["1", "1", "1", "0", "1"], 
+         ["1", "0", "0", "0", "0"], 
+         ["1", "1", "1", "0", "1"], 
+         ["0", "0", "0", "1", "1"] ]
+*/
+
 bool valid(int x, int y, int x_lim, int y_lim) {
     // i+x >=0 
     // i+x < m

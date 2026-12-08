@@ -51,6 +51,16 @@ int orangesRotting(vector<vector<int>> &grid) {
                 }
             }
         }
+        /*
+        we can init 
+            time = 0
+            if( q.size() > 0 ) 
+                time++
+                
+        this will handle the last level issue
+            or init to time = -1 
+            and time++ each bfs level
+        */
     }
 
     // // still might be non-rotten oranges that were not reachable

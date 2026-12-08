@@ -1,16 +1,25 @@
 # Current Revision Priorities
-Updated: 2026-12-02
+Updated: 2026-12-05
 
 ## Next Session
-1. Start with Burst Balloons (LC 312, Hard).
-   - Not attempted yet.
-   - Derive the interval DP state and transition.
-   - Focus on why choosing the last balloon in an interval is useful.
-   - Attempt independently before receiving hints.
+
+1. Start with a Medium Linked List problem from a different pointer-manipulation pattern.
+   - Maintain cold-solving practice.
+   - Focus on pointer invariants, reference preservation and loop termination.
+   - LC 328 (Odd Even Linked List) remains a cold reattempt, but not immediately.
+
+2. Include a problem from an undercovered topic.
+   - Prioritize Tries, Sorting, Heaps or Advanced Strings.
+   - Avoid repeatedly selecting already well-covered patterns.
+
+3. Continue mixed revision with a Hard/stretch problem.
+   - Prefer a familiar pattern that tests independent derivation.
+   - Hard problems from unfamiliar patterns should be treated as learning opportunities, not mastery tests.
 
 ## Pending Follow-ups
 
-### High priority
+### High priority — existing problems
+
 - LC 1293 — Shortest Path in a Grid with Obstacles Elimination
   - Reimplement the 3D BFS state independently.
   - Ensure the visited check uses the updated remaining eliminations.
@@ -24,27 +33,29 @@ Updated: 2026-12-02
   - Fix the O(n²) implementation's answer update.
   - Reconstruct an LIS using predecessor indices in the O(n log n) approach.
 
-### Existing follow-ups
-- LC 124 — Binary Tree Maximum Path Sum: cold reattempt.
-- LC 76 — Minimum Window Substring: independent implementation, including returning the actual substring.
-- Prefix sum — retain the implementation follow-up from the Longest Subarray Sum K attempts, but do not schedule routine prefix-sum repetition unless needed.
+- LC 124 — Binary Tree Maximum Path Sum
+  - Cold reattempt.
 
-## Topic Rotation
-Prioritize breadth across:
-1. Linked Lists
-2. Binary Trees / BST
-3. Graphs
-4. Dynamic Programming
-5. Sliding Window / Two Pointers
-6. Heaps / Sorting
-7. Tries / Advanced Strings
-8. Bitwise / XOR
+- LC 76 — Minimum Window Substring
+  - Independent implementation, including returning the actual substring.
 
-Prefix Sum remains temporarily paused.
+- LC 152 — Maximum Product Subarray
+  - Re-derive the maximum/minimum product state.
+  - Independently implement and handle negative numbers and zero.
 
-## Scheduling Rules
-- Daily core: 2 Medium breadth problems from different topics + 1 Hard/stretch problem from another topic.
-- On 6-problem days: add 1 Medium, 1 Hard/stretch and 1 adaptive problem.
-- Use adaptive slots for repairs only when evidence justifies them; otherwise prioritize breadth.
-- Reassess coverage and rotation every 10 days.
-- A guided correction does not count as independent mastery. Use cold reattempts before upgrading readiness.
+- LC 287 — Find the Duplicate Number
+  - Re-derive the Floyd cycle detection approach.
+  - Understand why resetting one pointer to the beginning finds the duplicate.
+
+### New learning areas
+
+- LC 312 — Burst Balloons (Hard)
+  - Learn interval DP fundamentals.
+  - Understand why choosing the last operation makes independent subintervals possible.
+  - Derive state boundaries, transitions, base cases and iteration order.
+  - Cold reattempt only after learning and related practice.
+
+- LC 328 — Odd Even Linked List (Medium)
+  - Revisit odd/even chain invariants.
+  - Practice pointer rewiring and termination conditions.
+  - Cold

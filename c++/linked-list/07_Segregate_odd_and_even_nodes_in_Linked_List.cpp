@@ -55,6 +55,29 @@ odd->next = evenHead
 
 return head                                             
 
+
+derivation
+    we want all odds first followed by evens
+
+    [1,2,3,4,5]
+    keep odd at 1
+    keep even at 2
+    as long as we have nodes
+    odd->next = even->next
+        move odd ahead, odd = odd->next
+
+    even->next = odd->next
+        move even ahead, even = even->next
+
+    we have 2 situations for the end
+        odd, even, NULL
+        odd, NULL
+
+    in the first case odd is already at the end, connect to even head
+    in the second as well connect to even head
+    while(even && even->next)
+
+    think of last odd node position to derive
 */                                                                      
 
 struct ListNode {

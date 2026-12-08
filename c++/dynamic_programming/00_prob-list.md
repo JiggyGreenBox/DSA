@@ -39,7 +39,9 @@ You currently have this folder empty. String DP is heavily asked in FAANG interv
 * `47_Palindrome_Partitioning_II.cpp` (LeetCode 132)
 * `48_Strange_Printer.cpp` (LeetCode 664)
 
-
+Matrix Chain Multiplication
+LC 1039 — Minimum Score Triangulation
+LC 312 — Burst Balloons (cold reattempt)
 
 
 ├── 09_dp_on_trees
