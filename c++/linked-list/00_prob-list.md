@@ -13,3 +13,8 @@
 ├── 29_Reorder_List.cpp                (LC 143)
 ├── 30_Add_Two_Numbers_II.cpp          (LC 445)
 └── 31_Flatten_Multilevel_DLL.cpp      (LC 430)
+
+
+yellow
+    seg odd even
+    sort LL 012

@@ -56,3 +56,9 @@ LC 312 — Burst Balloons (cold reattempt)
 ├── 11_digit_dp (Optional for SDE-2, Recommended for SDE-3)
 │   ├── 56_Number_of_Digit_One.cpp (LC 233)
 │   └── 57_Numbers_At_Most_N_Given_Digit_Set.cpp (LC 902)
+
+
+yellow
+    38_Shortest_common_supersequence
+    39_Distinct_subsequences
+        pick+skip or skip

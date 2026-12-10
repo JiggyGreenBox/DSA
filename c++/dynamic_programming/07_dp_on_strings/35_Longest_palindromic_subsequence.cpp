@@ -262,3 +262,46 @@ int main() {
     assert(longestPalinSubseq5(s) == 4);
     return 0;
 }
+
+/*
+longest palindromic subsequence
+
+    return len of longest palin substring within [i,j]
+
+    f(i,j)
+
+        case 0:
+            i>j
+                return 0
+
+        case 1:
+            i==j
+                return 1
+        case 2:
+            s[i] == s[j]
+                return 2 + f(i-1,j-1)
+        case 3:
+            max(f(i+1,j), f(i,j-1))
+
+
+longest palindromic substring
+    return true if [i,j] is a palindrome substring
+
+    f(i,j)
+
+        case 0:
+            i>j
+                return true; //empty string is considered true
+
+        case 1:
+            i==j
+                return true
+
+        case 2:
+            if(s[i] != s[j])
+                return false
+            
+            return f(i+1, j-1)
+
+need 2 loops to check each i,j
+*/
