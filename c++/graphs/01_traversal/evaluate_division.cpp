@@ -160,3 +160,87 @@ time O(E) + O(Q*(V+E))
 space
     O(V+E)
 */
+
+
+
+
+/*
+- V = number of distinct variables.
+- E = number of equations.
+- Q = number of queries.
+Operation	Complexity
+Graph construction	O(E)
+One BFS query	O(V+E)
+All queries	O( Q(V+E) )
+Auxiliary graph + BFS	O(V+E)
+*/
+
+class Solution {
+public:
+    vector<double> calcEquation(
+        vector<vector<string>>& equations,
+        vector<double>& values,
+        vector<vector<string>>& queries
+    ) {
+        // Build weighted bidirectional graph
+        unordered_map<string, vector<pair<string, double>>> adj;
+
+        for (int i = 0; i < equations.size(); i++) {
+            string u = equations[i][0];
+            string v = equations[i][1];
+            double w = values[i];
+
+            adj[u].push_back({v, w});
+            adj[v].push_back({u, 1.0 / w});
+        }
+
+        vector<double> ans;
+
+        for (auto& query : queries) {
+            string src = query[0];
+            string dst = query[1];
+
+            // Unknown variable
+            if (!adj.count(src) || !adj.count(dst)) {
+                ans.push_back(-1.0);
+                continue;
+            }
+
+            // Same known variable
+            if (src == dst) {
+                ans.push_back(1.0);
+                continue;
+            }
+
+            queue<pair<string, double>> q;
+            unordered_set<string> visited;
+
+            q.push({src, 1.0});
+            visited.insert(src);
+
+            double result = -1.0;
+
+            while (!q.empty()) {
+                auto [node, product] = q.front();
+                q.pop();
+
+                if (node == dst) {
+                    result = product;
+                    break;
+                }
+
+                for (auto& [nei, weight] : adj[node]) {
+                    if (visited.count(nei))
+                        continue;
+
+                    visited.insert(nei);
+                    q.push({nei, product * weight});
+                }
+            }
+
+            ans.push_back(result);
+        }
+
+        return ans;
+    }
+};

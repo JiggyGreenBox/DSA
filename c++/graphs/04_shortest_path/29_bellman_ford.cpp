@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <queue>
 using namespace std;
 
 vector<int> bellman_ford(int V, vector<vector<int>>& edges, int S) {
@@ -34,3 +35,45 @@ vector<int> bellman_ford(int V, vector<vector<int>>& edges, int S) {
 int main() {
     return 0;
 }
+
+/*
+
+  -5
+0->1
+    3
+1->0
+
+this is a negative cycle
+    every node connected to this has undefined (-INF)
+
+
+
+    vector<bool> affected(V, false);
+    queue<int> q;
+
+    // Find vertices that can still be relaxed
+    for (auto [u, v, wt] : edges) {
+        if (dist[u] != INF &&
+            dist[u] + wt < dist[v]) {
+
+            if (!affected[v]) {
+                affected[v] = true;
+                q.push(v);
+            }
+        }
+    }
+
+    // Propagate the effect of negative cycles
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        for (int v : adj[u]) {
+            if (!affected[v]) {
+                affected[v] = true;
+                q.push(v);
+            }
+        }
+    }
+
+*/

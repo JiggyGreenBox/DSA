@@ -111,3 +111,76 @@ public:
 //     k=2
 //     k=3 
 // so k+1 possibel answers
+
+int shortestPathDominance(vector<vector<int>>& grid, int k) {
+    int m = grid.size();
+    int n = grid[0].size();
+
+    if (m == 1 && n == 1)
+        return 0;
+
+    // state = (row, col, remaining eliminations)
+    queue<tuple<int, int, int>> q;
+    q.push({0, 0, k});    
+
+    vector<vector<int>> best(m, vector<int>(n, -1));
+        
+    best[0][0] = k;
+
+    int steps = 0;
+
+    int dirs[4][2] = {
+        {-1, 0},
+        {1, 0},
+        {0, -1},
+        {0, 1}
+    };
+
+    while (!q.empty()) {
+
+        int size = q.size();
+
+        while (size--) {
+
+            auto [r, c, old_k] = q.front();
+            q.pop();
+
+            if (r == m - 1 && c == n - 1)
+                return steps;
+
+            for (auto& [dr, dc] : dirs) {
+
+                int nr = r + dr;
+                int nc = c + dc;
+
+                if (nr < 0 || nr >= m ||
+                    nc < 0 || nc >= n)
+                    continue;
+                
+                // this is fancy math
+                // if nextgrid == 1, then wall
+                // if breaks > 0 then breaks - 1
+                // is same as rem_breaks = curr - grid[next]
+                int new_k =
+                    old_k - grid[nr][nc];                
+
+                // dont revisit with longer path
+                if (new_k < 0 || new_k <= best[nr][nc])
+                    continue;
+                
+
+                best[nr][nc] = new_k;
+
+                q.push({
+                    nr,
+                    nc,
+                    new_k
+                });
+            }
+        }
+
+        steps++;
+    }
+
+    return -1;
+}

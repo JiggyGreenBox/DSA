@@ -52,35 +52,36 @@ string shortestCommonSupersequence1(string a, string b) {
     // LCS
     vector<vector<int>> dp(n+1, vector<int>(m+1, 0));
 
-    for(int i=1; i<=n; i++) {
-        for(int j=1; j<=m; j++) {
-            if(a[i-1] == b[j-1]) {
-                dp[i][j] = 1 + dp[i-1][j-1];
+    for(int i=n-1; i>=0; i--) {
+        for(int j=m-1; j>=0; j--) {
+            if(a[i] == b[j]) {
+                dp[i][j] = 1 + dp[i+1][j+1];
             }
-            else{
-                dp[i][j] = max(dp[i-1][j],
-                                    dp[i][j-1]);
+            else {
+                dp[i][j] = max(dp[i+1][j], dp[i][j+1]);
             }
         }
     }
 
     string ans;
-    int i=n;
-    int j=m;
-    while(i > 0 && j > 0) {
-        if(a[i-1] == b[j-1]) {
-            ans += a[i-1];
-            i--;
-            j--;
+    int i=0;
+    int j=0;
+    while(i < n && j < m) {
+        if(a[i] == b[j]) {
+            ans += a[i];
+            i++;
+            j++;
         }
+        // dp[i+1][j]  // Skip current character of A
+        // dp[i][j+1]  // Skip current character of B
         // up > left?
-        else if(dp[i-1][j] > dp[i][j-1]) {
-            ans += a[i-1];  // add character from A, (table has A rows, B cols)
-            i--;            
+        else if(dp[i+1][j] > dp[i][j+1]) {
+            ans += a[i];  // add character from A, (table has A rows, B cols)
+            i++;            
         }
         else {
-            ans += b[j-1];  // add character from B, (table has A rows, B cols)
-            j--;            
+            ans += b[j];  // add character from B, (table has A rows, B cols)
+            j++;            
         }
     }
 
@@ -92,21 +93,47 @@ string shortestCommonSupersequence1(string a, string b) {
 
     // add remaining chars from A
     // rows remaining
-    while(i > 0) {
-        ans += a[i-1];
-        i--;
+    while(i < n) {
+        ans += a[i];
+        i++;
     }
 
     // add remaining chars from B
     // cols remaining
-    while(j > 0) {
-        ans += b[j-1];
-        j--;
+    while(j < m) {
+        ans += b[j];
+        j++;
     }
 
-    reverse(ans.begin(), ans.end());
+    // reverse(ans.begin(), ans.end());
     return ans;
 }
+
+
+/*
+  | n o p -
+--|-----------
+m | 2 1 0 0
+n | 2 1 0 0
+o | 1 1 0 0
+- | 0 0 0 0
+
+
+i=0;j=0
+m != n
+    2 > 1
+        push m; i++
+    n==n
+        push n; i++; j++
+    o==o
+        push o; i++; j++
+
+    push remaining j
+        push p
+
+mnop
+*/
+
 
 int main() {
     string str1 = "mno";
@@ -115,6 +142,8 @@ int main() {
     assert(shortestCommonSupersequence1(str1, str2) == "mnop");
 
     str1 = "dynamic"; str2 = "program";
-    assert(shortestCommonSupersequence1(str1, str2) == "dynprogramic");
+    str1 = "program"; str2 = "dynamic";
+    x = shortestCommonSupersequence1(str1, str2);
+    assert(shortestCommonSupersequence1(str1, str2) == "dynprogramic"); // "progrdynamic"    
     return 0;
 }

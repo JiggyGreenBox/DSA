@@ -188,4 +188,12 @@ Yellow
     cycle in DAG, dfs print
     eventual safe nodes, dfs version?
     bipartite with DSU?
+    alien dictionary
 Red
+    word ladder 1
+    word ladder 2
+    cheapest flight with k stops
+
+red
+    all time complexities
+        especially with queue and pq

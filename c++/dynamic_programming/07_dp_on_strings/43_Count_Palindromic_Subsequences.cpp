@@ -241,3 +241,54 @@ int main() {
     assert(countPalSubseq4(s) == 4);
     return 0;
 }
+
+/*
+
+f(i,j)
+    count of palindromic sequences in i,j
+
+    when s[i] != s[j]
+        skip1 = f(i+1,j)
+        skip2 = f(i,j-1)
+
+        xabcz
+            skip1 = abcz
+            skip1 = xabc
+
+            abc is counted twice
+        we sub f(i+1,j-1)
+            "abc"
+
+        skip1 + skip2 - overlap
+
+    when equal
+        aba
+
+        skip1 = "ba" (2)
+        skip2 = "ab" (2)
+        b is counted twice, lets say all inner palindrome count (X)
+            4-1
+            skip1 + skip2 - overlap(X)
+
+        but a..a is +1 on all the inner palindrome count (X)
+            skip - overlap + new
+            skip1 + skip2 - X + X + 1
+
+        why is new X+1 and not just +1
+        a(xbx)a
+        i     j
+
+        num of inner palindromes = X = 5 
+                (x,b,x,xx,xbx)
+            now
+                axa
+                aba
+                axa
+                axxa
+                axbxa
+        and +1, for just outer pair "aa"
+
+
+        skipped - overlap + new + outerpair
+        skip1 + skip2 - X + X + 1
+*/

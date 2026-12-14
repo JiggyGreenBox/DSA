@@ -62,3 +62,23 @@ yellow
     38_Shortest_common_supersequence
     39_Distinct_subsequences
         pick+skip or skip
+
+    43_Count_Palindromic_Subsequences
+        overlap count removal
+
+
+red
+    LC 1235 — Maximum Profit in Job Scheduling belongs to Dynamic Programming → DP on Intervals / Weighted Interval Scheduling.
+
+    road map for this topic
+        Stage 1 — LC 2054
+        Stage 2 — LC 1235
+        Stage 3 — LC 2008
+        Stage 4 — LC 1751
+
+        weighted_interval_scheduling/
+        ├── 00_notes.md
+        ├── 01_two_best_non_overlapping_events.cpp
+        ├── 02_maximum_profit_job_scheduling.cpp
+        ├── 03_maximum_earnings_from_taxi.cpp
+        └── 04_maximum_number_of_events_ii.cpp
