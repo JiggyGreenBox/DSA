@@ -55,26 +55,6 @@ instead lets connect components using row and col
     so ans = (n - num_comps)
 */
 
-int maxRemove_wrong(vector<vector<int>>& stones, int n) {
-    unordered_map <int, int> mp_r;
-    unordered_map <int, int> mp_c;
-
-    for(auto& s : stones) {
-        mp_r[s[0]]++;
-        mp_c[s[1]]++;
-    }
-
-    int count = 0;
-    for(auto& s : stones) {
-        if(mp_r[s[0]] > 1 || mp_c[s[1]] > 1) {
-            mp_r[s[0]]--;
-            mp_c[s[1]]--;
-            ++count;
-        }
-    }
-
-    return count;
-}
 
 class DSU {
 public:
@@ -86,30 +66,26 @@ public:
         for(int i=0; i<n; i++) parent[i] = i;
     }
 
-    int leader(int n) {
+    int find(int n) {
         if(parent[n] != n) {
-            parent[n] = leader(parent[n]);
+            parent[n] = find(parent[n]);
         }
         return parent[n];
-    }
+    }    
 
-    bool same(int u, int v) {
-        return leader(u) == leader(v);
-    }
-
-    bool merge(int u, int v) {
-        u = leader(u), v = leader(v);
-        if(u == v) return false;
-        // v is the larger set
-        if(size[u] > size[v]) swap(u,v);
-        parent[u] = v;
-        size[v] += size[u];
+    bool unite(int u, int v) {
+        u = find(u);
+        v = find(v);
+        if(u == v) 
+            return false;
+        
+        if(size[u] < size[v]) 
+            swap(u,v);
+            
+        parent[v] = u;
+        size[u] += size[v];
         return true;
-    }
-
-    int get_size(int n) {
-        return size[leader(n)];
-    }
+    }    
 };
 
 int maxRemove(vector<vector<int>>& stones, int n) {
@@ -127,7 +103,7 @@ int maxRemove(vector<vector<int>>& stones, int n) {
         int row = s[0];
         int col = s[1] + max_row + 1;
 
-        ds.merge(row, col);
+        ds.unite(row, col);
 
         nodes.insert(row);
         nodes.insert(col);
@@ -135,7 +111,7 @@ int maxRemove(vector<vector<int>>& stones, int n) {
 
     int components = 0;
     for(auto it : nodes) {
-        if(ds.leader(it) == it) 
+        if(ds.find(it) == it) 
             components++;
     }
     return n - components;
@@ -143,4 +119,42 @@ int maxRemove(vector<vector<int>>& stones, int n) {
 
 int main() {
     return 0;
+}
+
+/*
+better version with coordinate compression
+*/
+int removeStones2(vector<pair<int,int>> &stones){    
+    unordered_map<int, int> rowId;
+    unordered_map<int, int> colId;
+    for(auto &[r,c] : stones) {
+        if(!rowId.count(r)) 
+            rowId[r] = rowId.size(); // assign sizes to new rows
+
+        if(!colId.count(c)) 
+            colId[c] = colId.size(); // assign sizes to new cols
+    }
+    
+    int R = rowId.size();
+    int C = colId.size();
+    DSU dsu(R + C);
+
+    
+
+    for(auto &[r,c] : stones) {
+        
+        int rowNode = rowId[r];
+        int colNode = R + colId[c]; // add the largest R
+
+        dsu.unite(colNode, rowNode);
+    }
+
+    unordered_set<int> components;
+    // rows already connect to each col, 
+    // we want to know which row, connects back to another different row
+    for(auto &[r,id] : rowId) {
+        components.insert(dsu.find(id));
+    }
+
+    return stones.size() - components.size();
 }
