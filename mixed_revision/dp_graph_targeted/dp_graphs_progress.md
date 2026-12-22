@@ -31,6 +31,8 @@
 | 2026-12-17 | Graphs - Bipartite Graph / Two-Colouring | Is Graph Bipartite | L3 | Green | Green | Green | Yellow | Independently derived DFS two-colouring. Initially passed visited array by value; corrected to reference after review. Understands odd-cycle equivalence. |
 | 2026-12-17 | Graphs - Connected Components / Adjacency Matrix | LC 547 - Number of Provinces | L2 | Green | Green | Green | Yellow | Implemented DFS directly on adjacency matrix. Avoided unnecessary adjacency-list conversion. O(V²) time, O(V) auxiliary space. |
 | 2026-12-18 | DP - LIS / Binary Search Optimization | LC 300 - Longest Increasing Subsequence (O(n log n)) | L3 | Green | Yellow | Green | Yellow | Implemented tails with lower_bound correctly. Understands replacement and extension operations. Needs independent derivation of the tails invariant. |
+| 2026-12-21 | DP - Subsequences / Counting | LC 115 - Distinct Subsequences | L4 | Green | Yellow | Green | Yellow | Initially introduced an invalid target-skip branch. Corrected the recurrence to match or skip source characters. Independently implemented memoization, tabulation and 1D compression using a rolling diagonal. |
+| 2026-12-21 | DP - Interval DP / Last Operation | LC 312 - Burst Balloons | L4 | Green | Green | Green | Green | Independently derived the last-balloon formulation, fixed boundary neighbours, and interval decomposition. Implemented memoization and tabulation with correct traversal order. Complexity analysis needs explicit recall. |
 
 ## Patterns covered
 
