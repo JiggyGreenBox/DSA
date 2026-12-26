@@ -143,6 +143,10 @@ void merge_sort(vector<int>& vec, int start, int end) {
 
     merge_sort(vec, start, mid);
     merge_sort(vec, mid+1, end);
+
+    if(vec[mid] <= vec[mid+1])
+        return;
+
     merge(vec, start, mid, end);
     return;
 }
@@ -205,6 +209,10 @@ void mergesort(vector<int> &nums, int start, int end) {
     int mid = start + (end-start)/2;
     mergesort(nums, start, mid);
     mergesort(nums, mid+1, end);
+
+    if(nums[mid] <= nums[mid+1])
+        return;
+
     merge(nums, start, mid, end);
 }
 

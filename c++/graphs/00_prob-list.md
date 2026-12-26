@@ -200,3 +200,7 @@ Red
 red
     all time complexities
         especially with queue and pq
+
+    tarjans advanced - LC 1192
+        For ordinary interview problems such as LC 1192, your current 
+        implementation is accepted because the graph is simple.

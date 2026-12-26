@@ -73,6 +73,13 @@ Notes:
 | DP | Weighted interval scheduling | LC 1235 — Maximum Profit in Job Scheduling | Hard | Guided learning; independent reattempt pending | Study LC 2054; cold reattempt LC 1235; then LC 2008 and LC 1751 |
 | DP | Interval DP / MCM | LC 312 — Burst Balloons | Hard | Guided learning | Learn interval boundaries, split positions and tabulation |
 | Data Structure Design | Vector + hashmap index tracking | LC 380 — Insert Delete GetRandom O(1) | Medium | Guided learning | Practise index sets, swap-and-pop and container bookkeeping |
+| DP | Interval DP | LC 312 — Burst Balloons | Hard | Guided learning | Cold reattempt; derive interval boundaries and last-choice transition |
+| DP | Weighted Interval Scheduling | LC 1235 — Maximum Profit in Job Scheduling | Hard | Guided learning | Cold reattempt; derive binary-search next-compatible state |
+| Linked Lists | Stable partition | LC 86 — Partition List | Medium | Tested | Explore another pointer-rewiring pattern |
+| Linked Lists | Odd/even position grouping | LC 328 — Odd Even Linked List | Medium | Reattempt pending | Cold reattempt; derive odd/even chain invariant |
+| Binary Trees | Lowest Common Ancestor | LC 236 | Medium | Tested | Explore variations such as LCA in BST and nodes with missing targets |
+| Heaps / Design | Randomized set | LC 380 — Insert Delete GetRandom | Medium | Guided learning | Implement vector + index bookkeeping independently |
+| Heaps | Top K frequency | LC 347 — repeat | Medium | Implementation follow-up | Implement bucket extraction correctly, including cutoff ties |
 
 Status definitions:
 - Untested: Not independently attempted

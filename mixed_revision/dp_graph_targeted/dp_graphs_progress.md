@@ -33,6 +33,8 @@
 | 2026-12-18 | DP - LIS / Binary Search Optimization | LC 300 - Longest Increasing Subsequence (O(n log n)) | L3 | Green | Yellow | Green | Yellow | Implemented tails with lower_bound correctly. Understands replacement and extension operations. Needs independent derivation of the tails invariant. |
 | 2026-12-21 | DP - Subsequences / Counting | LC 115 - Distinct Subsequences | L4 | Green | Yellow | Green | Yellow | Initially introduced an invalid target-skip branch. Corrected the recurrence to match or skip source characters. Independently implemented memoization, tabulation and 1D compression using a rolling diagonal. |
 | 2026-12-21 | DP - Interval DP / Last Operation | LC 312 - Burst Balloons | L4 | Green | Green | Green | Green | Independently derived the last-balloon formulation, fixed boundary neighbours, and interval decomposition. Implemented memoization and tabulation with correct traversal order. Complexity analysis needs explicit recall. |
+| 2026-12-24 | Graphs - Bridges / Tarjan Low-Link | Find All Bridges (LC 1192 variant) | L4 | Green | Yellow | Green | Yellow | Warm reimplementation of Tarjan DFS. Correctly implemented discovery and low-link updates, bridge condition, disconnected components, and analysed O(V+E) complexity. Cold recall still pending. |
+| 2026-12-25 | Graphs - Articulation Points / Tarjan Low-Link | Articulation Points | L4 | Green | Green | Green | Yellow | Corrected and explained the non-root condition low[child] >= disc[node], distinguished it from the bridge condition, and implemented the complete algorithm. Warm revisit; cold recall pending. |
 
 ## Patterns covered
 
