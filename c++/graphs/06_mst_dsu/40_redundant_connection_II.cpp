@@ -102,8 +102,8 @@ public:
     }    
 
     void unite(int u, int v) {
-        int u = find(u);
-        int v = find(v);
+        u = find(u);
+        v = find(v);
 
         if(u == v) 
             return;
